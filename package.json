@@ -1,0 +1,40 @@
+{
+  "name": "king-bothogg",
+  "version": "1.0.0",
+  "description": "Windows desktop app that runs the King Bothogg Twitch chat bot: nidcoin economy, League of Legends runes and ranks, name corrections.",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "src/main/main.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node scripts/launch.js",
+    "lint": "eslint .",
+    "dist": "electron-builder --win portable --publish never"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.1",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0"
+  },
+  "build": {
+    "appId": "dev.bothogg.app",
+    "productName": "King Bothogg",
+    "files": [
+      "src/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false,
+      "artifactName": "King-Bothogg-${version}-portable.${ext}"
+    },
+    "publish": null
+  }
+}

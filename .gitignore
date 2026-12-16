@@ -1,0 +1,51 @@
+# ---------- Dependencies ----------
+node_modules/
+
+# ---------- Build output ----------
+# The portable .exe is built by GitHub Actions and attached to Releases; never commit it.
+dist/
+out/
+*.exe
+*.blockmap
+
+# ---------- Secrets and local bot data ----------
+# The app keeps these in %APPDATA%\king-bothogg, not in this folder. These rules are a safety net
+# in case a copy ever lands here: they hold tokens, keys or viewers' coin balances.
+# (Leading "/" = only at the top of the repo, so source files like src/bot/twitch.js stay tracked.)
+.env
+.env.*
+*.bin
+/data.json
+/data.*.json
+/settings.json
+/backups/
+*.pem
+*.key
+*.pfx
+*.p12
+
+# ---------- Logs ----------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------- Tooling output ----------
+.eslintcache
+*.tmp
+
+# ---------- Editors ----------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*~
+
+# ---------- Operating systems ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

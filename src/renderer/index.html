@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King Bothogg</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">👑</span>
+    <div>
+      <h1>King Bothogg</h1>
+      <p class="tagline">This is not a cult. <span class="version" id="appVersion"></span></p>
+    </div>
+  </div>
+  <div class="lights" id="lights">
+    <span class="light" data-svc="twitch"><i></i>Twitch</span>
+    <span class="light" data-svc="league"><i></i>League</span>
+    <span class="light" data-svc="live"><i></i>Stream</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="live" role="tab">Go Live</button>
+  <button class="tab" data-tab="settings" role="tab">Settings</button>
+</nav>
+
+<main>
+  <!-- GO LIVE -->
+  <section class="panel active" id="tab-live">
+    <div class="live-grid">
+      <form class="card keys" id="keysForm" autocomplete="off">
+        <h2>Keys</h2>
+        <p class="muted">Connect the bot's Twitch account once; the app keeps its token renewed. Leave the Riot key blank to skip League features.</p>
+
+        <div class="field">
+          <span>Twitch <small>(log in as the bot account)</small></span>
+          <div id="twitchConnected" class="twitch-row" hidden>
+            <span class="pill">Connected as <b id="twitchLogin"></b></span>
+            <button type="button" class="link" id="twitchDisconnect">Disconnect</button>
+          </div>
+          <div id="twitchDisconnected">
+            <button type="button" class="twitch-btn" id="twitchConnect">Connect with Twitch</button>
+            <div class="code-box" id="twitchCode" hidden>
+              <p>Your browser opened <a id="twitchVerify" href="https://www.twitch.tv/activate" target="_blank">twitch.tv/activate</a>. Log in as the bot account and enter:</p>
+              <p class="user-code" id="twitchUserCode"></p>
+              <p class="muted small">Waiting for you to approve… <button type="button" class="link" id="twitchCancel">Cancel</button></p>
+            </div>
+            <details class="paste">
+              <summary>Or paste a token instead (it won't renew itself)</summary>
+              <div class="secret"><input type="password" id="twitchToken" spellcheck="false" placeholder="oauth:…"><button type="button" class="eye" aria-label="Show">Show</button></div>
+              <small>Scopes: user:read:chat, user:write:chat (+ moderator:read:chatters)</small>
+            </details>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Riot API key <small>(optional · for !runes / !opgg)</small></span>
+          <div class="secret"><input type="password" id="riotKey" spellcheck="false" placeholder="RGAPI-…"><button type="button" class="eye" aria-label="Show">Show</button></div>
+        </label>
+
+        <label class="check" id="rememberWrap">
+          <input type="checkbox" id="remember">
+          <span>Remember on this PC <small>(encrypted with your Windows account)</small></span>
+        </label>
+        <button type="button" class="link" id="forgetBtn" hidden>Forget saved keys</button>
+
+        <button type="submit" class="go" id="goBtn">
+          <span class="dot"></span><span id="goLabel">Go Live</span>
+        </button>
+        <p class="error" id="startError" hidden></p>
+      </form>
+
+      <div class="card logcard">
+        <div class="logbar">
+          <h2>Activity</h2>
+          <div class="logtools">
+            <label class="check small"><input type="checkbox" id="showChat" checked><span>Chat triggers</span></label>
+            <button type="button" class="ghost" id="clearLog">Clear</button>
+          </div>
+        </div>
+        <div class="statusline" id="statusDetail"></div>
+        <ol class="log" id="log"><li class="empty">Nothing yet. Press Go Live to start.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="panel" id="tab-settings">
+    <div class="settings-head">
+      <p class="muted">These are not secret and are saved on this PC. Changes take effect the next time you press Go Live.</p>
+      <div class="actions">
+        <button type="button" class="ghost" id="openData">Open data folder</button>
+        <button type="button" class="primary" id="saveSettings">Save settings</button>
+      </div>
+    </div>
+    <p class="notice" id="settingsMsg" hidden></p>
+    <form id="settingsForm" class="settings"></form>
+  </section>
+</main>
+
+<script src="renderer.js"></script>
+</body>
+</html>
